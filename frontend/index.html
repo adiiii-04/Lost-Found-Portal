@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LNCT Lost &amp; Found Portal — Campus Digital Recovery Platform</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <span class="brand-mark" aria-hidden="true">LF</span>
+        <span class="brand-text">
+          <strong>LNCT Lost &amp; Found</strong>
+          <small>Campus Recovery Portal · Bhopal</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-link active" data-view="home">Home</button>
+        <button class="nav-link" data-view="listings">Search Listings</button>
+        <button class="nav-link" data-view="report">Report Item</button>
+        <button class="nav-link hidden" data-view="my-claims" id="navMyClaims">My Claims</button>
+        <button class="nav-link hidden" data-view="admin" id="navAdmin">Admin Dashboard</button>
+      </nav>
+
+      <div class="nav-auth" id="navAuth">
+        <button class="btn btn-outline btn-sm" id="btnOpenAuth" data-view="auth">Log In / Register</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- ==================== 1. HOME VIEW ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="campus-pill">LNCT Bhopal · Centralized Campus Recovery Hub</span>
+            <h1>Lost something? Found something? One platform brings them together.</h1>
+            <p class="hero-subtitle">
+              A Smart Digital Platform for Recovering Lost Belongings on Campus — replacing buried
+              WhatsApp messages with verified listings, structured claims, and transparent handover tracking.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-danger-soft btn-lg" id="ctaReportLost">Report Lost</button>
+              <button class="btn btn-success-soft btn-lg" id="ctaReportFound">Report Found</button>
+              <button class="btn btn-primary btn-lg" id="ctaSearchListings">Search Campus Listings</button>
+            </div>
+          </div>
+
+          <div class="hero-stats-card">
+            <h3>Live Campus Snapshot</h3>
+            <div class="stats-mini-grid" id="homeStatsGrid">
+              <div class="stat-box">
+                <span class="stat-num" id="statTotal">--</span>
+                <span class="stat-label">Total Reports</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num text-danger" id="statLost">--</span>
+                <span class="stat-label">Lost Reports</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num text-success" id="statFound">--</span>
+                <span class="stat-label">Found Reports</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num text-primary" id="statRecovered">--</span>
+                <span class="stat-label">Items Recovered</span>
+              </div>
+            </div>
+            <p class="stats-note">
+              Centralized records across Library, Canteen, Main Block, Labs, and Sports Area.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6-Step Recovery Workflow -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>How Campus Recovery Works</h2>
+              <p>A clear 6-step workflow from reporting to verified physical handover.</p>
+            </div>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-card">
+              <span class="step-num">01</span>
+              <h4>Register / Log In</h4>
+              <p>Students and staff sign in securely using their official college email (e.g. <code>@lnct.ac.in</code>).</p>
+            </article>
+            <article class="step-card">
+              <span class="step-num">02</span>
+              <h4>Report Lost or Found</h4>
+              <p>Choose Lost or Found in one unified portal instead of spamming multiple WhatsApp groups.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-num">03</span>
+              <h4>Add Details &amp; Photo</h4>
+              <p>Capture category, campus location, date, distinguishing marks, and upload a photo preview.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-num">04</span>
+              <h4>Search &amp; Match</h4>
+              <p>Filter listings instantly by keyword, category, type, and status—with smart match hints.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-num">05</span>
+              <h4>Submit Claim Request</h4>
+              <p>Owners submit identifying proof and pickup coordination details directly on the listing.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-num">06</span>
+              <h4>Verify &amp; Return</h4>
+              <p>Finders or campus staff verify proof, log handover notes, and mark the item Recovered.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Campus Benefits -->
+      <section class="section section-tinted">
+        <div class="container">
+          <div class="benefits-grid">
+            <div class="benefit-card">
+              <h4>No Buried Chat Messages</h4>
+              <p>Searchable records remain accessible across semesters—nothing gets lost in scrollback.</p>
+            </div>
+            <div class="benefit-card">
+              <h4>Verified Ownership</h4>
+              <p>Claimants provide distinguishing marks before handover, preventing false claims.</p>
+            </div>
+            <div class="benefit-card">
+              <h4>Full Audit Timeline</h4>
+              <p>Every report, claim, verification, and return is logged with timestamps and staff oversight.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent / Featured Campus Listings -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Recent Campus Listings</h2>
+              <p>Active lost and found belongings reported around LNCT campus.</p>
+            </div>
+            <button class="btn btn-outline" id="btnViewAllListings">View All Listings &rarr;</button>
+          </div>
+          <div class="items-grid" id="homeFeaturedGrid"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== 2. AUTH VIEW (LOGIN / REGISTER) ==================== -->
+    <section id="view-auth" class="view">
+      <div class="container auth-container">
+        <div class="auth-card">
+          <div class="auth-tabs" role="tablist">
+            <button class="auth-tab active" id="tabLogin" data-auth-tab="login">Log In</button>
+            <button class="auth-tab" id="tabRegister" data-auth-tab="register">Register</button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="loginForm" class="auth-form" novalidate>
+            <h2>Welcome Back to Campus Portal</h2>
+            <p class="form-hint">Sign in with your college email to report items, submit claims, or verify handovers.</p>
+
+            <div class="form-group">
+              <label for="loginEmail">College Email</label>
+              <input type="email" id="loginEmail" placeholder="e.g., aarav.sharma@lnct.ac.in" required />
+              <small class="field-error" id="errLoginEmail"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <input type="password" id="loginPassword" placeholder="Enter your password" required />
+              <small class="field-error" id="errLoginPassword"></small>
+            </div>
+
+            <div class="form-alert hidden" id="loginAlert"></div>
+            <button type="submit" class="btn btn-primary btn-block">Log In</button>
+
+            <div class="demo-accounts">
+              <span class="demo-title">Quick Demo Login (for evaluation):</span>
+              <div class="demo-chips">
+                <button type="button" class="demo-chip" data-email="aarav.sharma@lnct.ac.in" data-pass="Student@123">Student (Aarav)</button>
+                <button type="button" class="demo-chip" data-email="priya.verma@lnct.ac.in" data-pass="Student@123">Student (Priya)</button>
+                <button type="button" class="demo-chip" data-email="rajesh.tiwari@lnct.ac.in" data-pass="Staff@123">Staff (Library)</button>
+                <button type="button" class="demo-chip" data-email="admin@lnct.ac.in" data-pass="Admin@123">Admin (Dr. Ananya)</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Register Form -->
+          <form id="registerForm" class="auth-form hidden" novalidate>
+            <h2>Create Your Campus Account</h2>
+            <p class="form-hint">Use your official college email (<code>@lnct.ac.in</code>, <code>.ac.in</code>, or <code>.edu</code>).</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regName">Full Name *</label>
+                <input type="text" id="regName" placeholder="e.g., Sneha Verma" required />
+                <small class="field-error" id="errRegName"></small>
+              </div>
+              <div class="form-group">
+                <label for="regRole">Campus Role *</label>
+                <select id="regRole">
+                  <option value="STUDENT">Student</option>
+                  <option value="STAFF">Faculty / Campus Staff</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="regEmail">College Email *</label>
+              <input type="email" id="regEmail" placeholder="name@lnct.ac.in" required />
+              <small class="field-error" id="errRegEmail"></small>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regDept">Department</label>
+                <input type="text" id="regDept" placeholder="e.g., CSE 3rd Year / Library" />
+              </div>
+              <div class="form-group">
+                <label for="regCampusId">Enrollment / Employee ID</label>
+                <input type="text" id="regCampusId" placeholder="e.g., 0103CS241055" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regPhone">Phone (Optional)</label>
+                <input type="tel" id="regPhone" placeholder="+91-98XXXXXXXX" />
+              </div>
+              <div class="form-group">
+                <label for="regPassword">Password *</label>
+                <input type="password" id="regPassword" placeholder="Minimum 6 characters" required />
+                <small class="field-error" id="errRegPassword"></small>
+              </div>
+            </div>
+
+            <div class="form-alert hidden" id="registerAlert"></div>
+            <button type="submit" class="btn btn-primary btn-block">Create Account &amp; Continue</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. REPORT ITEM VIEW ==================== -->
+    <section id="view-report" class="view">
+      <div class="container narrow-container">
+        <div class="page-head">
+          <h2>Report a Lost or Found Item</h2>
+          <p>Provide accurate campus details and an image so finders and owners can connect quickly.</p>
+        </div>
+
+        <div id="reportAuthBanner" class="notice-banner hidden">
+          <div>
+            <strong>Sign in required to publish:</strong> You can fill out the form now, then log in with your college email to submit.
+          </div>
+          <button class="btn btn-primary btn-sm" id="btnReportLoginPrompt">Log In / Register</button>
+        </div>
+
+        <form id="reportForm" class="card-panel" novalidate>
+          <!-- Report Type Toggle -->
+          <div class="form-group">
+            <label>Report Type *</label>
+            <div class="segmented-toggle" id="reportTypeToggle">
+              <button type="button" class="seg-btn active" data-type="LOST">
+                <span class="seg-badge lost">LOST</span> I Lost Something
+              </button>
+              <button type="button" class="seg-btn" data-type="FOUND">
+                <span class="seg-badge found">FOUND</span> I Found Something
+              </button>
+            </div>
+            <input type="hidden" id="reportTypeInput" value="LOST" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="itemTitle">Item Name *</label>
+              <input type="text" id="itemTitle" placeholder="e.g., ID card, Water bottle, Earphones, Calculator" required />
+              <small class="field-error" id="errItemTitle"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="itemCategory">Category *</label>
+              <select id="itemCategory" required>
+                <option value="">Select a category...</option>
+                <option value="Electronics">Electronics</option>
+                <option value="ID Cards & Documents">ID Cards &amp; Documents</option>
+                <option value="Books & Stationery">Books &amp; Stationery</option>
+                <option value="Accessories & Bottles">Accessories &amp; Bottles</option>
+                <option value="Bags & Wallets">Bags &amp; Wallets</option>
+                <option value="Other">Other</option>
+              </select>
+              <small class="field-error" id="errItemCategory"></small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="itemLocation">Campus Location *</label>
+              <select id="itemLocation" required>
+                <option value="">Select campus location...</option>
+                <option value="Library">Library</option>
+                <option value="Canteen">Canteen</option>
+                <option value="Main Block">Main Block</option>
+                <option value="Labs">Labs (CSE / ECE / IT)</option>
+                <option value="Sports Area">Sports Area</option>
+                <option value="Auditorium">Auditorium</option>
+                <option value="Hostel Block">Hostel Block</option>
+                <option value="Bus Bay / Parking">Bus Bay / Parking</option>
+                <option value="Admin Office">Admin Office</option>
+              </select>
+              <small class="field-error" id="errItemLocation"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="itemDate">Date Lost or Found *</label>
+              <input type="date" id="itemDate" required />
+              <small class="field-error" id="errItemDate"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="itemDescription">Description *</label>
+            <textarea id="itemDescription" rows="3" placeholder="Color, brand, model, and where exactly it was lost or found..." required></textarea>
+            <small class="field-error" id="errItemDescription"></small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="itemMarks">Distinguishing Marks (for ownership verification)</label>
+              <input type="text" id="itemMarks" placeholder="e.g., Sticker, initials, scratch, lanyard color" />
+            </div>
+            <div class="form-group">
+              <label for="itemQrTag">Campus Drop-Desk / QR Tag (Optional)</label>
+              <input type="text" id="itemQrTag" placeholder="e.g., LNCT-QR-LIB-01 (future QR hook)" />
+            </div>
+          </div>
+
+          <!-- Photo Upload -->
+          <div class="form-group">
+            <label for="itemPhoto">Item Photograph (PNG, JPG, WEBP up to 5 MB)</label>
+            <div class="upload-zone" id="uploadZone">
+              <input type="file" id="itemPhoto" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" />
+              <div class="upload-placeholder" id="uploadPlaceholder">
+                <strong>Click to choose a photo</strong> or drag &amp; drop here
+                <span>Helps verify ownership faster</span>
+              </div>
+              <div class="upload-preview hidden" id="uploadPreviewWrap">
+                <img id="uploadPreviewImg" alt="Selected item preview" />
+                <div class="upload-preview-meta">
+                  <span id="uploadFileName"></span>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnRemovePhoto">Remove Photo</button>
+                </div>
+              </div>
+            </div>
+            <small class="field-error" id="errItemPhoto"></small>
+          </div>
+
+          <div class="form-alert hidden" id="reportAlert"></div>
+
+          <div class="form-actions-right">
+            <button type="reset" class="btn btn-outline" id="btnResetReport">Clear Form</button>
+            <button type="submit" class="btn btn-primary btn-lg" id="btnSubmitReport">Submit Report</button>
+          </div>
+        </form>
+
+        <div id="reportMatchesBanner" class="card-panel match-callout hidden"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SEARCH & FILTER LISTINGS VIEW ==================== -->
+    <section id="view-listings" class="view">
+      <div class="container">
+        <div class="page-head row-between">
+          <div>
+            <h2>Search Campus Listings</h2>
+            <p>Browse active Lost &amp; Found reports, check status, and submit verified claim requests.</p>
+          </div>
+          <button class="btn btn-primary" id="btnListingsReport">+ Report Item</button>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="filter-bar card-panel">
+          <div class="search-input-wrap">
+            <input type="search" id="searchKeyword" placeholder="Search items (e.g., bottle, ID card, calculator, earphones, library)..." />
+          </div>
+          <div class="filter-controls">
+            <select id="filterType" aria-label="Filter by Report Type">
+              <option value="ALL">All Types (Lost &amp; Found)</option>
+              <option value="LOST">Lost Only</option>
+              <option value="FOUND">Found Only</option>
+            </select>
+
+            <select id="filterCategory" aria-label="Filter by Category">
+              <option value="all">All Categories</option>
+              <option value="Electronics">Electronics</option>
+              <option value="ID Cards & Documents">ID Cards &amp; Documents</option>
+              <option value="Books & Stationery">Books &amp; Stationery</option>
+              <option value="Accessories & Bottles">Accessories &amp; Bottles</option>
+              <option value="Bags & Wallets">Bags &amp; Wallets</option>
+              <option value="Other">Other</option>
+            </select>
+
+            <select id="filterStatus" aria-label="Filter by Status">
+              <option value="ALL">All Statuses</option>
+              <option value="OPEN">Open</option>
+              <option value="CLAIM_PENDING">Claim pending</option>
+              <option value="RECOVERED">Recovered</option>
+            </select>
+
+            <select id="filterSort" aria-label="Sort order">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+            </select>
+
+            <button type="button" class="btn btn-outline btn-sm" id="btnResetFilters">Reset</button>
+          </div>
+        </div>
+
+        <div class="results-meta">
+          <span id="listingsCount">Loading campus listings...</span>
+        </div>
+
+        <div class="items-grid" id="listingsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. MY CLAIMS VIEW ==================== -->
+    <section id="view-my-claims" class="view">
+      <div class="container">
+        <div class="page-head">
+          <h2>My Claim Requests</h2>
+          <p>Track verification progress and handover instructions for items you have claimed.</p>
+        </div>
+        <div id="myClaimsList" class="claims-stack"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ADMIN DASHBOARD VIEW ==================== -->
+    <section id="view-admin" class="view">
+      <div class="container">
+        <div class="page-head row-between">
+          <div>
+            <h2>Campus Admin &amp; Staff Dashboard</h2>
+            <p>Monitor lost/found activity, verify ownership claims, update item statuses, and remove invalid posts.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" id="btnRefreshAdmin">Refresh Data</button>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="kpi-grid" id="adminKpiGrid"></div>
+
+        <!-- Management Table -->
+        <div class="card-panel admin-section">
+          <div class="section-header compact">
+            <h3>Reported Items Oversight</h3>
+            <div class="filter-inline">
+              <select id="adminFilterType" aria-label="Filter admin items by type">
+                <option value="ALL">All Types</option>
+                <option value="LOST">Lost</option>
+                <option value="FOUND">Found</option>
+              </select>
+              <select id="adminFilterStatus" aria-label="Filter admin items by status">
+                <option value="ALL">All Statuses</option>
+                <option value="OPEN">Open</option>
+                <option value="CLAIM_PENDING">Claim pending</option>
+                <option value="RECOVERED">Recovered</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Type</th>
+                  <th>Location / Category</th>
+                  <th>Reporter</th>
+                  <th>Status</th>
+                  <th>Claims</th>
+                  <th>Admin Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminItemsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Claims Queue -->
+        <div class="card-panel admin-section">
+          <div class="section-header compact">
+            <h3>Claim Verification &amp; Handover Queue</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Claimant</th>
+                  <th>Ownership Proof</th>
+                  <th>Claim Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminClaimsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ITEM DETAIL, CLAIM & VERIFICATION MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="itemModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalItemTitle">
+    <div class="modal-dialog">
+      <button class="modal-close" id="btnCloseModal" aria-label="Close modal">&times;</button>
+      <div id="itemModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>LNCT Lost &amp; Found Portal</strong> — B.Tech Mini Project · Smart Campus Recovery System
+      </div>
+      <div class="footer-links">
+        <span>Architecture: HTML5 / CSS3 / JS &rarr; Java HTTP Services &rarr; Relational Schema</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/state.js"></script>
+  <script src="/js/validation.js"></script>
+  <script src="/js/components.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

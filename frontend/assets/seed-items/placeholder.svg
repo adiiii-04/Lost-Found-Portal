@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260">
+  <rect width="400" height="260" fill="#f1f5f9"/>
+  <rect x="140" y="75" width="120" height="110" rx="14" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="3"/>
+  <text x="200" y="135" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#64748b" text-anchor="middle">CAMPUS ITEM</text>
+</svg>

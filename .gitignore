@@ -1,0 +1,13 @@
+# Build output & runtime directories
+backend/out/
+data/
+uploads/
+*.class
+*.log
+
+# Local IDE / OS / Vercel artifacts
+.vercel/
+.DS_Store
+Thumbs.db
+.env
+.env.*

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260">
+  <rect width="400" height="260" fill="#f0fdf4"/>
+  <rect x="135" y="28" width="130" height="204" rx="14" fill="#1e293b"/>
+  <rect x="150" y="46" width="100" height="46" rx="6" fill="#d1fae5"/>
+  <text x="242" y="76" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#065f46" text-anchor="end">sin(45) = 0.707</text>
+  <g fill="#475569">
+    <rect x="150" y="108" width="20" height="16" rx="4"/><rect x="176" y="108" width="20" height="16" rx="4"/>
+    <rect x="202" y="108" width="20" height="16" rx="4"/><rect x="228" y="108" width="20" height="16" rx="4"/>
+    <rect x="150" y="132" width="20" height="18" rx="4"/><rect x="176" y="132" width="20" height="18" rx="4"/>
+    <rect x="202" y="132" width="20" height="18" rx="4"/><rect x="228" y="132" width="20" height="18" rx="4" fill="#f59e0b"/>
+    <rect x="150" y="158" width="20" height="18" rx="4"/><rect x="176" y="158" width="20" height="18" rx="4"/>
+    <rect x="202" y="158" width="20" height="18" rx="4"/><rect x="228" y="158" width="20" height="18" rx="4" fill="#f59e0b"/>
+    <rect x="150" y="184" width="20" height="18" rx="4"/><rect x="176" y="184" width="20" height="18" rx="4"/>
+    <rect x="202" y="184" width="20" height="18" rx="4"/><rect x="228" y="184" width="20" height="18" rx="4" fill="#10b981"/>
+  </g>
+</svg>
